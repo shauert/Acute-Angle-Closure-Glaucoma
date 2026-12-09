@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acute Ocular Emergencies</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
+
+  :root {
+    --paper: #F0F0F3;
+    --paper-deep: #E4E7EC;
+    --panel: #FFFFFF;
+    --ink: #172940;
+    --ink-soft: #505053;
+    --line: #CBD3DC;
+    --teal: #3487B7;
+    --teal-deep: #003D7A;
+    --teal-tint: #E6F1F8;
+    --amber: #2E6DA4;
+    --amber-tint: #E2F0FB;
+    --correct: #2E7D46;
+    --correct-tint: #E3F1E6;
+    --incorrect: #B23A2E;
+    --incorrect-tint: #F6E3E0;
+    --radius: 14px;
+    --serif: 'Montserrat', Arial, sans-serif;
+    --sans: 'Roboto', Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    padding: 28px 16px 48px;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  header.masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  header.masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 0;
+    letter-spacing: 0.1px;
+  }
+
+  header.masthead p {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .badge {
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    color: var(--teal-deep);
+    background: var(--teal-tint);
+    border: 1px solid #C3DCEC;
+    border-radius: 999px;
+    padding: 5px 12px;
+    white-space: nowrap;
+  }
+
+  .stage {
+    position: relative;
+    background: #101F33;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 30, 26, 0.18);
+  }
+
+  .stage video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  /* Start card */
+  .cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(180deg, rgba(16,32,28,0.65), rgba(16,32,28,0.85)),
+      url('media/poster.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .cover-card {
+    max-width: 460px;
+  }
+
+  .cover-card .eyebrow {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: #C9DDF0;
+    margin: 0 0 6px;
+  }
+
+  .cover-card h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.75rem;
+    color: #FFFFFF;
+    margin: 0 0 10px;
+    line-height: 1.2;
+  }
+
+  .cover-card p {
+    color: #D6E2EE;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin: 0 0 22px;
+  }
+
+  .btn {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid #7FBFAE;
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: var(--teal-deep); }
+  .btn-primary:active { transform: translateY(1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--teal-deep);
+    border: 1.5px solid var(--teal);
+  }
+  .btn-ghost:hover { background: var(--teal-tint); }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Custom control bar */
+  .bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 10px;
+    background: #0C1917;
+  }
+
+  .cbtn-label { margin-left: 6px; }
+
+  .cbtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 36px;
+    padding: 0 8px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #D6E2EE;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .cbtn:hover { background: rgba(255,255,255,0.08); }
+
+  .cbtn:focus-visible {
+    outline: 3px solid #7FBFAE;
+    outline-offset: 1px;
+  }
+
+  .cbtn.active {
+    color: #8FD4C0;
+    background: rgba(127,191,174,0.14);
+  }
+
+  .cbtn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .cb-progress {
+    position: relative;
+    flex: 1 1 120px;
+    min-width: 60px;
+    height: 8px;
+    margin: 0 8px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .cb-watched {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 0%;
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+  }
+
+  .cb-played {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 0%;
+    background: #5FB3A1;
+    border-radius: 999px;
+  }
+
+  .cb-time {
+    font-size: 0.78rem;
+    color: #B9CFC8;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    margin-right: 4px;
+  }
+
+  .stage:fullscreen { display: flex; flex-direction: column; background: #000; }
+  .stage:fullscreen video { flex: 1; min-height: 0; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+  .stage:-webkit-full-screen { display: flex; flex-direction: column; background: #000; }
+  .stage:-webkit-full-screen video { flex: 1; min-height: 0; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+
+  /* Maximize fallback for devices such as iPhones that do not allow element
+     full screen: the stage fills the browser viewport instead. */
+  .stage.stage-max {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    background: #000;
+  }
+
+  .stage.stage-max video {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  body.no-scroll { overflow: hidden; }
+
+  /* Quiz overlay: fixed to the viewport (not the video frame) so the card
+     always has enough room, even when the embedded video is short and wide. */
+  .quiz-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 20, 17, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 40;
+  }
+
+  .quiz-card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 26px 28px 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .quiz-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .quiz-meta .count {
+    font-size: 0.82rem;
+    color: var(--teal-deep);
+    font-weight: 600;
+  }
+
+  .quiz-meta .topic {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  .quiz-card h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    margin: 6px 0 18px;
+  }
+
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    background: var(--paper);
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+
+  .choice:hover { border-color: var(--teal); }
+
+  .choice input {
+    margin-top: 3px;
+    accent-color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .choice label {
+    font-size: 0.96rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .choice.selected {
+    border-color: var(--teal);
+    background: var(--teal-tint);
+  }
+
+  .choice.correct {
+    border-color: var(--correct);
+    background: var(--correct-tint);
+  }
+
+  .choice.incorrect {
+    border-color: var(--incorrect);
+    background: var(--incorrect-tint);
+  }
+
+  .feedback {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+
+  .feedback.correct {
+    background: var(--correct-tint);
+    color: #1E5A31;
+  }
+
+  .feedback.incorrect {
+    background: var(--incorrect-tint);
+    color: #7E281E;
+  }
+
+  .feedback.reveal {
+    background: var(--teal-tint);
+    color: var(--teal-deep);
+  }
+
+  .feedback.neutral {
+    background: var(--amber-tint);
+    color: #6E4C1E;
+  }
+
+  .quiz-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-actions .btn { flex: 1 1 auto; }
+
+  /* Pause-and-reveal countdown */
+  .reveal-wait {
+    text-align: center;
+    padding: 8px 0 18px;
+  }
+
+  .reveal-wait .count-num {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--teal-deep);
+  }
+
+  .reveal-wait p {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  /* Sequencing */
+  .seq-build {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .seq-slot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px dashed var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-height: 42px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    background: var(--paper);
+  }
+
+  .seq-slot.filled {
+    border-style: solid;
+    border-color: var(--teal);
+    background: var(--teal-tint);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .seq-num {
+    font-weight: 700;
+    color: var(--teal-deep);
+    width: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Chips, shared by sequencing and drag and drop */
+  .chip-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    min-height: 38px;
+  }
+
+  .chip {
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+
+  .chip:hover { border-color: var(--teal); }
+
+  .chip.selected {
+    border-color: var(--teal);
+    background: var(--teal-tint);
+  }
+
+  /* Drag and drop buckets */
+  .dnd-buckets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .bucket {
+    border: 1.5px dashed var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    padding: 10px 10px 6px;
+    min-height: 116px;
+  }
+
+  .bucket.dragover {
+    border-color: var(--teal);
+    background: var(--teal-tint);
+  }
+
+  .bucket h4 {
+    margin: 0 0 8px;
+    font-size: 0.84rem;
+    color: var(--teal-deep);
+  }
+
+  .bucket .chip {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+  }
+
+  .hintline {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin: -8px 0 14px;
+  }
+
+  /* Timeline ruler */
+  .ruler {
+    margin-top: 14px;
+    padding: 4px 2px;
+  }
+
+  .ruler-track {
+    position: relative;
+    height: 6px;
+    background: var(--paper-deep);
+    border-radius: 999px;
+  }
+
+  .ruler-fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 0%;
+    background: var(--teal);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  .ruler-tick {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+    background: #B9C4B4;
+    color: #4A554E;
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    padding: 0;
+  }
+
+  .ruler-tick.passed {
+    background: var(--teal);
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+
+  .ruler-tick.missed {
+    background: var(--amber);
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+
+  .ruler-caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  /* Completion card */
+  .done-card .score {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 2.4rem;
+    color: #FFFFFF;
+    margin: 0 0 4px;
+  }
+
+  footer.note {
+    margin-top: 18px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  @media (max-width: 560px) {
+    body { padding: 12px 0 36px; }
+    header.masthead { padding: 0 14px 12px; flex-wrap: wrap; }
+    header.masthead h1 { font-size: 1.15rem; }
+    .stage { border-radius: 0; }
+    .ruler { padding: 4px 16px; }
+    footer.note { padding: 0 14px; }
+    .cb-time { display: none; }
+    .cbtn-label { display: none; }
+    .cover-card h2 { font-size: 1.4rem; }
+    .quiz-card { padding: 20px 18px; }
+    .dnd-buckets { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <h1>Acute Ocular Emergencies</h1>
+      <p>Narrated slides with embedded checkpoint activities</p>
+    </div>
+    <span class="badge" id="progressBadge">0 of 3 checkpoints</span>
+  </header>
+
+  <div class="stage" id="stage">
+    <video id="video" playsinline controls controlsList="nodownload" poster="media/poster.jpg">
+      <!-- VIDEO ADDRESS: this is the one line to change if the video is hosted somewhere else.
+           Use the full https address of the raw video file. -->
+      <source src="media/acute-ocular-narrated.mp4" type="video/mp4" />
+      <track kind="captions" src="media/acute-ocular-narrated.vtt" srclang="en" label="English" />
+      Your browser does not support embedded video. The video file is located at media/acute-ocular-narrated.mp4.
+    </video>
+
+    <div class="bar" id="controlBar">
+      <button type="button" class="cbtn" id="playBtn" aria-label="Play" title="Play or pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 21,12 7,20"/></svg>
+      </button>
+      <button type="button" class="cbtn" id="backBtn" aria-label="Back ten seconds" title="Back 10 seconds">&#8634; 10</button>
+      <div class="cb-progress" id="cbTrack" aria-hidden="true" title="You can rewind, but not skip ahead of what you have watched">
+        <div class="cb-watched" id="cbWatched"></div>
+        <div class="cb-played" id="cbPlayed"></div>
+      </div>
+      <span class="cb-time" id="cbTime">0:00 / 0:00</span>
+      <button type="button" class="cbtn" id="ccBtn" aria-pressed="false" aria-label="Closed captions" title="Closed captions on or off">CC</button>
+      <button type="button" class="cbtn" id="speedBtn" aria-label="Playback speed" title="Playback speed">1&times;</button>
+      <button type="button" class="cbtn" id="fsBtn" aria-label="Full screen" title="Watch in full screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z"/></svg>
+        <span class="cbtn-label" id="fsLabel">Full screen</span>
+      </button>
+    </div>
+
+    <div class="cover" id="cover">
+      <div class="cover-card">
+        <p class="eyebrow">Ophthalmology</p>
+        <h2>Acute Ocular Emergencies</h2>
+        <p>A narrated review of acute angle-closure glaucoma: how it presents, the exam findings that identify it, and the emergency three-step medical sequence, based on the Senior Didactic course slides. The presentation pauses three times with activities so you can check your understanding before continuing.</p>
+        <button class="btn btn-primary" id="beginBtn">Begin the presentation</button>
+      </div>
+    </div>
+
+    <div class="quiz-overlay" id="quizOverlay" style="display:none;">
+      <div class="quiz-card" id="quizCard"></div>
+    </div>
+
+    <div class="quiz-overlay" id="doneOverlay" style="display:none;">
+      <div class="quiz-card done-card" id="doneCard"></div>
+    </div>
+  </div>
+
+  <div class="ruler">
+    <div class="ruler-track" id="rulerTrack">
+      <div class="ruler-fill" id="rulerFill"></div>
+    </div>
+    <div class="ruler-caption">
+      <span>Start</span>
+      <span>End of presentation</span>
+    </div>
+  </div>
+
+  <footer class="note">
+    The video pauses automatically at each checkpoint. After each activity, you can rewatch that section or continue to the next part of the presentation. Use the controls to pause, go back ten seconds, turn captions on, change the playback speed, or watch in full screen. You can rewind at any time, but you cannot skip ahead of what you have already watched.
+  </footer>
+
+</div>
+
+<script src="remotelog.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var checkpoints = [
+    {
+      id: 1,
+      pauseAt: 71.4,   /* end of Slide 2 narration; final, from audio durations */
+      reviewAt: 27.2,  /* start of Slide 2 */
+      topic: "Presentation and pathophysiology",
+      type: "mc",
+      scorable: true,
+      prompt: "A 61-year-old woman develops severe right eye pain, blurred vision with halos around lights, and nausea while watching a movie in a darkened theater. The right pupil is fixed and mid-dilated, the cornea is steamy, and the globe is firm to palpation. Which mechanism explains her condition?",
+      choices: [
+        "Gradual obstruction of an open anterior chamber angle",
+        "Closure of the anterior chamber angle blocking aqueous drainage through the trabecular meshwork",
+        "Overproduction of aqueous humor by the ciliary epithelium",
+        "Acute inflammation of the uveal tract"
+      ],
+      correct: 1,
+      feedbackCorrect: "The dark theater triggered pupillary dilation, which closed an already narrow angle and blocked aqueous drainage through the trabecular meshwork.",
+      feedbackWrong: "Aqueous production is normal in acute angle-closure glaucoma. The problem is drainage: pupillary dilation closes the angle and blocks outflow through the trabecular meshwork."
+    },
+    {
+      id: 2,
+      pauseAt: 144.5,  /* end of Slide 3 narration */
+      reviewAt: 71.8,  /* start of Slide 3 */
+      topic: "Emergency 3-step medical sequence",
+      type: "sequence",
+      scorable: true,
+      prompt: "Place the treatments for acute angle-closure glaucoma in the order they are given, first to last.",
+      items: [
+        "Topical beta-blocker (timolol)",
+        "Direct muscarinic agonist (pilocarpine)",
+        "Systemic carbonic anhydrase inhibitor (IV acetazolamide)",
+        "Laser peripheral iridotomy"
+      ],
+      feedbackCorrect: "Medical pressure reduction comes first: decrease production at the eye, open the drain with miosis, then decrease production systemically. Laser peripheral iridotomy is the definitive treatment once the pressure is controlled.",
+      feedbackWrong: "Laser peripheral iridotomy is definitive but comes last, after medical pressure reduction. The medical steps run timolol, then pilocarpine, then IV acetazolamide."
+    },
+    {
+      id: 3,
+      pauseAt: 179.5,  /* end of Slide 4 narration */
+      reviewAt: 71.8,  /* start of Slide 3, where the contraindication is taught */
+      topic: "Key points",
+      type: "mc",
+      scorable: true,
+      prompt: "A patient with acute angle-closure glaucoma is being treated in the emergency department. Which medication is contraindicated?",
+      choices: [
+        "Timolol",
+        "Pilocarpine",
+        "Acetazolamide",
+        "Atropine"
+      ],
+      correct: 3,
+      feedbackCorrect: "Atropine is a mydriatic. Dilating the pupil worsens the angle closure, so it is strictly contraindicated.",
+      feedbackWrong: "Timolol, pilocarpine, and acetazolamide are the three-step emergency sequence. Atropine dilates the pupil and worsens the closure."
+    }
+  ];
+
+  checkpoints.forEach(function (c) {
+    c.locked = false;
+    c.earnedCredit = false;
+    c.attempts = 0;
+  });
+
+  var video = document.getElementById("video");
+  var cover = document.getElementById("cover");
+  var beginBtn = document.getElementById("beginBtn");
+  var quizOverlay = document.getElementById("quizOverlay");
+  var quizCard = document.getElementById("quizCard");
+  var doneOverlay = document.getElementById("doneOverlay");
+  var doneCard = document.getElementById("doneCard");
+  var progressBadge = document.getElementById("progressBadge");
+  var rulerTrack = document.getElementById("rulerTrack");
+  var rulerFill = document.getElementById("rulerFill");
+
+  var startTime = null;
+  var activeCheckpoint = null;
+  var duration = 0;
+  var revealTimer = null;
+  var maxWatched = 0;
+
+  // The custom control bar replaces the native controls, which stay in the
+  // markup only as a fallback for browsers without JavaScript.
+  video.removeAttribute("controls");
+  var stage = document.getElementById("stage");
+  var playBtn = document.getElementById("playBtn");
+  var backBtn = document.getElementById("backBtn");
+  var cbTrack = document.getElementById("cbTrack");
+  var cbWatched = document.getElementById("cbWatched");
+  var cbPlayed = document.getElementById("cbPlayed");
+  var cbTime = document.getElementById("cbTime");
+  var ccBtn = document.getElementById("ccBtn");
+  var speedBtn = document.getElementById("speedBtn");
+  var fsBtn = document.getElementById("fsBtn");
+
+  function fmtCount() {
+    var done = checkpoints.filter(function (c) { return c.locked; }).length;
+    progressBadge.textContent = done + " of " + checkpoints.length + " checkpoints";
+  }
+
+  function placeTicks() {
+    duration = video.duration || 252.7;
+    checkpoints.forEach(function (c) {
+      var pct = Math.min(100, Math.max(0, (c.pauseAt / duration) * 100));
+      var tick = document.createElement("button");
+      tick.type = "button";
+      tick.className = "ruler-tick";
+      tick.id = "tick-" + c.id;
+      tick.style.left = pct + "%";
+      tick.textContent = c.id;
+      tick.title = c.topic;
+      tick.disabled = true;
+      tick.addEventListener("click", function () {
+        if (c.locked) {
+          video.currentTime = c.reviewAt;
+          video.play();
+        }
+      });
+      rulerTrack.appendChild(tick);
+    });
+  }
+
+  var ticksPlaced = false;
+
+  function placeTicksOnce() {
+    if (ticksPlaced) return;
+    ticksPlaced = true;
+    placeTicks();
+  }
+
+  function buildRuler() {
+    if (video.readyState >= 1 && video.duration) {
+      placeTicksOnce();
+    } else {
+      video.addEventListener("loadedmetadata", placeTicksOnce, { once: true });
+      // Fallback in case metadata is slow to arrive: place ticks using the
+      // known video length so the ruler still appears.
+      setTimeout(placeTicksOnce, 5000);
+    }
+  }
+
+  function updateRulerFill() {
+    if (!duration) return;
+    var pct = Math.min(100, (video.currentTime / duration) * 100);
+    rulerFill.style.width = pct + "%";
+  }
+
+  function markTickState(cp) {
+    var tick = document.getElementById("tick-" + cp.id);
+    if (!tick) return;
+    tick.classList.remove("passed", "missed");
+    tick.classList.add(cp.earnedCredit ? "passed" : "missed");
+    tick.disabled = false;
+  }
+
+  function nextUnhandledCheckpoint(afterTime) {
+    for (var i = 0; i < checkpoints.length; i++) {
+      if (!checkpoints[i].locked && checkpoints[i].pauseAt > afterTime + 0.15) {
+        return checkpoints[i];
+      }
+    }
+    return null;
+  }
+
+  function shuffled(list) {
+    var out = list.slice();
+    for (var i = out.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
+  }
+
+  function metaHtml(cp) {
+    var idx = checkpoints.indexOf(cp) + 1;
+    var topicLabel = cp.topic;
+    if (cp.attempts > 1) {
+      topicLabel += ", attempt " + cp.attempts;
+    }
+    var html = '<div class="quiz-meta">';
+    html += '<span class="count">Checkpoint ' + idx + ' of ' + checkpoints.length + '</span>';
+    html += '<span class="topic">' + topicLabel + '</span>';
+    html += '</div>';
+    html += '<h3>' + cp.prompt + '</h3>';
+    return html;
+  }
+
+  /* ---------- Logging ---------- */
+
+  function logInteraction(cp, details) {
+    var num = checkpoints.indexOf(cp) + 1;
+    details.id = "Q" + (num < 10 ? "0" : "") + num + "_A" + cp.attempts;
+    details.latencySeconds = cp.shownAt ? (Date.now() - cp.shownAt) / 1000 : 0;
+    if (window.ScormWrapper) {
+      window.ScormWrapper.logInteraction(details);
+    }
+    if (window.RemoteLog) {
+      window.RemoteLog.send("answer", {
+        q: num,
+        attempt: cp.attempts,
+        type: details.type,
+        response: details.response,
+        correctResponse: details.correctResponse,
+        result: details.result,
+        latency: details.latencySeconds
+      });
+    }
+  }
+
+  function sendEvent(name, cp) {
+    if (!window.RemoteLog) return;
+    window.RemoteLog.send(name, {
+      q: checkpoints.indexOf(cp) + 1,
+      attempt: cp.attempts
+    });
+  }
+
+  /* ---------- Shared result handling ---------- */
+
+  function wireResultButtons(cp) {
+    var reviewBtn = document.getElementById("reviewBtn");
+    var continueBtn = document.getElementById("continueBtn");
+    if (reviewBtn) {
+      reviewBtn.addEventListener("click", function () {
+        quizOverlay.style.display = "none";
+        sendEvent("review", cp);
+        video.currentTime = cp.reviewAt;
+        video.play();
+      });
+    }
+    if (continueBtn) {
+      continueBtn.addEventListener("click", function () {
+        if (cp.scorable && !cp.earnedCredit) { sendEvent("skip", cp); }
+        cp.locked = true;
+        markTickState(cp);
+        fmtCount();
+        quizOverlay.style.display = "none";
+        video.play();
+      });
+    }
+  }
+
+  function showGradedResult(cp, isCorrect, extraText) {
+    var feedbackWrap = document.getElementById("feedbackWrap");
+    var feedbackHtml = '<div class="feedback ' + (isCorrect ? "correct" : "incorrect") + '">';
+    feedbackHtml += isCorrect
+      ? "You're right."
+      : "Not quite. Watch this part again for another attempt, or continue without credit for this activity.";
+    if (extraText) {
+      feedbackHtml += ' ' + extraText;
+    }
+    var cpExtra = isCorrect ? cp.feedbackCorrect : cp.feedbackWrong;
+    if (cpExtra) {
+      feedbackHtml += ' ' + cpExtra;
+    }
+    feedbackHtml += '</div>';
+    feedbackWrap.innerHTML = feedbackHtml;
+
+    var actionsWrap = document.getElementById("actionsWrap");
+    if (isCorrect) {
+      cp.earnedCredit = true;
+      cp.locked = true;
+      actionsWrap.innerHTML =
+        '<button class="btn btn-ghost" id="reviewBtn">Watch this part again</button>' +
+        '<button class="btn btn-primary" id="continueBtn">Continue</button>';
+    } else {
+      actionsWrap.innerHTML =
+        '<button class="btn btn-primary" id="reviewBtn">Watch this part again</button>' +
+        '<button class="btn btn-ghost" id="continueBtn">Continue without credit</button>';
+    }
+
+    fmtCount();
+    if (cp.locked) {
+      markTickState(cp);
+    }
+    wireResultButtons(cp);
+  }
+
+  /* ---------- Interaction 1: pause and reveal ---------- */
+
+  function renderReveal(cp) {
+    var html = metaHtml(cp);
+    html += '<div class="reveal-wait" id="revealWait">';
+    html += '<div class="count-num" id="countNum">' + cp.waitSeconds + '</div>';
+    html += '<p>Take a moment and answer in your own words. The key point appears when the timer ends.</p>';
+    html += '</div>';
+    html += '<div id="feedbackWrap"></div>';
+    html += '<div class="quiz-actions" id="actionsWrap"></div>';
+    quizCard.innerHTML = html;
+    quizOverlay.style.display = "flex";
+
+    var remaining = cp.waitSeconds;
+    var countNum = document.getElementById("countNum");
+    if (revealTimer) { clearInterval(revealTimer); }
+    revealTimer = setInterval(function () {
+      remaining -= 1;
+      if (remaining > 0) {
+        countNum.textContent = remaining;
+        return;
+      }
+      clearInterval(revealTimer);
+      revealTimer = null;
+      document.getElementById("revealWait").style.display = "none";
+      document.getElementById("feedbackWrap").innerHTML =
+        '<div class="feedback reveal">' + cp.reveal + '</div>';
+      document.getElementById("actionsWrap").innerHTML =
+        '<button class="btn btn-ghost" id="reviewBtn">Watch this part again</button>' +
+        '<button class="btn btn-primary" id="continueBtn">Continue</button>';
+      cp.earnedCredit = true;
+      cp.locked = true;
+      markTickState(cp);
+      fmtCount();
+      logInteraction(cp, {
+        type: "other",
+        response: "revealed",
+        correctResponse: "",
+        result: "neutral"
+      });
+      wireResultButtons(cp);
+    }, 1000);
+  }
+
+  /* ---------- Interaction 2: multiple choice ---------- */
+
+  function renderMc(cp) {
+    var html = metaHtml(cp);
+    html += '<div class="choices" id="choicesWrap">';
+    cp.choices.forEach(function (choiceText, i) {
+      html += '<div class="choice" data-index="' + i + '" id="choice-' + i + '">';
+      html += '<input type="radio" name="answer" id="opt-' + i + '" value="' + i + '" />';
+      html += '<label for="opt-' + i + '">' + choiceText + '</label>';
+      html += '</div>';
+    });
+    html += '</div>';
+    html += '<div id="feedbackWrap"></div>';
+    html += '<div class="quiz-actions" id="actionsWrap">';
+    html += '<button class="btn btn-primary" id="submitBtn" disabled>Submit answer</button>';
+    html += '</div>';
+
+    quizCard.innerHTML = html;
+    quizOverlay.style.display = "flex";
+
+    var choiceEls = quizCard.querySelectorAll(".choice");
+    var selectedIndex = null;
+
+    choiceEls.forEach(function (el) {
+      el.addEventListener("click", function () {
+        selectedIndex = parseInt(el.getAttribute("data-index"), 10);
+        choiceEls.forEach(function (c) { c.classList.remove("selected"); });
+        el.classList.add("selected");
+        el.querySelector("input").checked = true;
+        document.getElementById("submitBtn").disabled = false;
+      });
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", function () {
+      if (selectedIndex === null) return;
+      var isCorrect = selectedIndex === cp.correct;
+      var letters = "abcdefghij";
+      logInteraction(cp, {
+        type: "choice",
+        response: letters.charAt(selectedIndex),
+        correctResponse: letters.charAt(cp.correct),
+        result: isCorrect ? "correct" : "wrong"
+      });
+      choiceEls.forEach(function (el) {
+        var i = parseInt(el.getAttribute("data-index"), 10);
+        el.querySelector("input").disabled = true;
+        el.style.cursor = "default";
+        if (isCorrect && i === cp.correct) {
+          el.classList.add("correct");
+        } else if (!isCorrect && i === selectedIndex) {
+          // Mark the chosen answer as incorrect without revealing the
+          // correct one, so a retry after "watch again" is a real retry.
+          el.classList.add("incorrect");
+        }
+      });
+      showGradedResult(cp, isCorrect);
+    });
+  }
+
+  /* ---------- Interaction 3: answer with confidence rating ---------- */
+
+  function renderConfidence(cp) {
+    var confidence = null;
+
+    var html = metaHtml(cp);
+    html += '<div class="choices" id="choicesWrap">';
+    cp.choices.forEach(function (choiceText, i) {
+      html += '<div class="choice" data-index="' + i + '">';
+      html += '<input type="checkbox" />';
+      html += '<label>' + choiceText + '</label>';
+      html += '</div>';
+    });
+    html += '</div>';
+    html += '<p class="hintline">How confident are you in your answer?</p>';
+    html += '<div class="chip-pool" id="confWrap">';
+    cp.confidenceLabels.forEach(function (labelText, i) {
+      html += '<button type="button" class="chip" data-conf="' + (i + 1) + '">' + (i + 1) + '. ' + labelText + '</button>';
+    });
+    html += '</div>';
+    html += '<div id="feedbackWrap"></div>';
+    html += '<div class="quiz-actions" id="actionsWrap">';
+    html += '<button class="btn btn-primary" id="submitBtn" disabled>Submit answer</button>';
+    html += '</div>';
+
+    quizCard.innerHTML = html;
+    quizOverlay.style.display = "flex";
+
+    var choiceEls = quizCard.querySelectorAll(".choice");
+    var confEls = quizCard.querySelectorAll("#confWrap .chip");
+
+    function gate() {
+      var any = Array.prototype.some.call(choiceEls, function (el) {
+        return el.querySelector("input").checked;
+      });
+      document.getElementById("submitBtn").disabled = !(any && confidence !== null);
+    }
+
+    choiceEls.forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        var box = el.querySelector("input");
+        if (e.target !== box) {
+          box.checked = !box.checked;
+        }
+        el.classList.toggle("selected", box.checked);
+        gate();
+      });
+    });
+
+    confEls.forEach(function (el) {
+      el.addEventListener("click", function () {
+        confidence = parseInt(el.getAttribute("data-conf"), 10);
+        confEls.forEach(function (c) { c.classList.remove("selected"); });
+        el.classList.add("selected");
+        gate();
+      });
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", function () {
+      var picked = [];
+      choiceEls.forEach(function (el) {
+        if (el.querySelector("input").checked) {
+          picked.push(parseInt(el.getAttribute("data-index"), 10));
+        }
+      });
+      if (!picked.length || confidence === null) return;
+
+      var isCorrect = picked.length === cp.correctSet.length &&
+        cp.correctSet.every(function (i) { return picked.indexOf(i) !== -1; });
+
+      var letters = "abcdefghij";
+      logInteraction(cp, {
+        type: "multiple-select",
+        response: picked.map(function (i) { return letters.charAt(i); }).join("") + ";conf=" + confidence,
+        correctResponse: cp.correctSet.map(function (i) { return letters.charAt(i); }).join(""),
+        result: isCorrect ? "correct" : "wrong"
+      });
+
+      choiceEls.forEach(function (el) {
+        var i = parseInt(el.getAttribute("data-index"), 10);
+        el.querySelector("input").disabled = true;
+        el.style.cursor = "default";
+        if (isCorrect && picked.indexOf(i) !== -1) {
+          el.classList.add("correct");
+        } else if (!isCorrect && picked.indexOf(i) !== -1) {
+          // Mark the chosen answers without revealing the correct set, so a
+          // retry after "watch again" is a real retry.
+          el.classList.add("incorrect");
+        }
+      });
+      confEls.forEach(function (el) {
+        el.disabled = true;
+        el.style.cursor = "default";
+      });
+
+      var extra = "";
+      if (isCorrect && confidence >= 4) {
+        extra = "Your confidence was well placed.";
+      } else if (isCorrect && confidence <= 2) {
+        extra = "You knew more than you gave yourself credit for.";
+      } else if (!isCorrect && confidence >= 4) {
+        extra = "Your confidence was high here. Consider rewatching this section.";
+      }
+
+      showGradedResult(cp, isCorrect, extra);
+    });
+  }
+
+  /* ---------- Interaction 4: sequencing ---------- */
+
+  function renderSequence(cp) {
+    var pool = shuffled(cp.items);
+    // Never present the pool already in the correct order.
+    if (pool.join("|") === cp.items.join("|")) {
+      pool.push(pool.shift());
+    }
+    var placed = [];
+
+    var html = metaHtml(cp);
+    html += '<p class="hintline">Tap the categories below in order. Tap a placed category to remove it.</p>';
+    html += '<div class="seq-build" id="seqBuild"></div>';
+    html += '<div class="chip-pool" id="chipPool"></div>';
+    html += '<div id="feedbackWrap"></div>';
+    html += '<div class="quiz-actions" id="actionsWrap">';
+    html += '<button class="btn btn-ghost" id="resetBtn">Start over</button>';
+    html += '<button class="btn btn-primary" id="submitBtn" disabled>Submit order</button>';
+    html += '</div>';
+    quizCard.innerHTML = html;
+    quizOverlay.style.display = "flex";
+
+    function draw() {
+      var build = document.getElementById("seqBuild");
+      var poolWrap = document.getElementById("chipPool");
+      var slots = '';
+      for (var i = 0; i < cp.items.length; i++) {
+        if (i < placed.length) {
+          slots += '<div class="seq-slot filled" data-pos="' + i + '"><span class="seq-num">' + (i + 1) + '</span>' + placed[i] + '</div>';
+        } else {
+          slots += '<div class="seq-slot"><span class="seq-num">' + (i + 1) + '</span><em>Choose the next category</em></div>';
+        }
+      }
+      build.innerHTML = slots;
+      var chips = '';
+      pool.forEach(function (item) {
+        if (placed.indexOf(item) === -1) {
+          chips += '<button type="button" class="chip">' + item + '</button>';
+        }
+      });
+      poolWrap.innerHTML = chips;
+
+      build.querySelectorAll(".seq-slot.filled").forEach(function (el) {
+        el.addEventListener("click", function () {
+          placed.splice(parseInt(el.getAttribute("data-pos"), 10), 1);
+          draw();
+        });
+      });
+      poolWrap.querySelectorAll(".chip").forEach(function (el) {
+        el.addEventListener("click", function () {
+          placed.push(el.textContent);
+          draw();
+        });
+      });
+      document.getElementById("submitBtn").disabled = placed.length !== cp.items.length;
+    }
+
+    draw();
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      placed = [];
+      draw();
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", function () {
+      if (placed.length !== cp.items.length) return;
+      var isCorrect = placed.join("|") === cp.items.join("|");
+      logInteraction(cp, {
+        type: "sequencing",
+        response: placed.join(" > "),
+        correctResponse: cp.items.join(" > "),
+        result: isCorrect ? "correct" : "wrong"
+      });
+      document.getElementById("resetBtn").style.display = "none";
+      document.getElementById("submitBtn").style.display = "none";
+      showGradedResult(cp, isCorrect);
+    });
+  }
+
+  /* ---------- Interaction 5: drag and drop ---------- */
+
+  function renderDnd(cp) {
+    var assignment = cp.items.map(function () { return null; });
+    var order = shuffled(cp.items.map(function (item, i) { return i; }));
+    var selectedChip = null;
+
+    var html = metaHtml(cp);
+    html += '<p class="hintline">Drag each treatment into a group, or tap a treatment and then tap a group. Tap a placed treatment to send it back.</p>';
+    html += '<div class="chip-pool" id="chipPool"></div>';
+    html += '<div class="dnd-buckets" id="bucketWrap"></div>';
+    html += '<div id="feedbackWrap"></div>';
+    html += '<div class="quiz-actions" id="actionsWrap">';
+    html += '<button class="btn btn-ghost" id="resetBtn">Start over</button>';
+    html += '<button class="btn btn-primary" id="submitBtn" disabled>Submit groups</button>';
+    html += '</div>';
+    quizCard.innerHTML = html;
+    quizOverlay.style.display = "flex";
+
+    function chipHtml(i) {
+      return '<button type="button" class="chip" draggable="true" data-item="' + i + '">' + cp.items[i].label + '</button>';
+    }
+
+    function draw() {
+      var poolWrap = document.getElementById("chipPool");
+      var bucketWrap = document.getElementById("bucketWrap");
+      var poolChips = '';
+      order.forEach(function (i) {
+        if (assignment[i] === null) poolChips += chipHtml(i);
+      });
+      poolWrap.innerHTML = poolChips || '<span class="hintline" style="margin:0;">All treatments are placed.</span>';
+
+      var bucketsHtml = '';
+      cp.buckets.forEach(function (name, b) {
+        bucketsHtml += '<div class="bucket" data-bucket="' + b + '"><h4>' + name + '</h4>';
+        order.forEach(function (i) {
+          if (assignment[i] === b) bucketsHtml += chipHtml(i);
+        });
+        bucketsHtml += '</div>';
+      });
+      bucketWrap.innerHTML = bucketsHtml;
+      selectedChip = null;
+
+      quizCard.querySelectorAll(".chip").forEach(function (el) {
+        var i = parseInt(el.getAttribute("data-item"), 10);
+        el.addEventListener("dragstart", function (e) {
+          e.dataTransfer.setData("text/plain", String(i));
+        });
+        el.addEventListener("click", function () {
+          if (assignment[i] !== null) {
+            assignment[i] = null;
+            draw();
+            return;
+          }
+          var was = el.classList.contains("selected");
+          quizCard.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("selected"); });
+          if (!was) {
+            el.classList.add("selected");
+            selectedChip = i;
+          } else {
+            selectedChip = null;
+          }
+        });
+      });
+
+      bucketWrap.querySelectorAll(".bucket").forEach(function (el) {
+        var b = parseInt(el.getAttribute("data-bucket"), 10);
+        el.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          el.classList.add("dragover");
+        });
+        el.addEventListener("dragleave", function () {
+          el.classList.remove("dragover");
+        });
+        el.addEventListener("drop", function (e) {
+          e.preventDefault();
+          el.classList.remove("dragover");
+          var i = parseInt(e.dataTransfer.getData("text/plain"), 10);
+          if (!isNaN(i)) {
+            assignment[i] = b;
+            draw();
+          }
+        });
+        el.addEventListener("click", function (e) {
+          if (e.target.classList && e.target.classList.contains("chip")) return;
+          if (selectedChip !== null) {
+            assignment[selectedChip] = b;
+            draw();
+          }
+        });
+      });
+
+      var allPlaced = assignment.every(function (a) { return a !== null; });
+      document.getElementById("submitBtn").disabled = !allPlaced;
+    }
+
+    draw();
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      assignment = cp.items.map(function () { return null; });
+      draw();
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", function () {
+      if (!assignment.every(function (a) { return a !== null; })) return;
+      var isCorrect = cp.items.every(function (item, i) { return assignment[i] === item.bucket; });
+      var letters = "ab";
+      logInteraction(cp, {
+        type: "matching",
+        response: assignment.map(function (a, i) { return (i + 1) + letters.charAt(a); }).join(","),
+        correctResponse: cp.items.map(function (item, i) { return (i + 1) + letters.charAt(item.bucket); }).join(","),
+        result: isCorrect ? "correct" : "wrong"
+      });
+      document.getElementById("resetBtn").style.display = "none";
+      document.getElementById("submitBtn").style.display = "none";
+      quizCard.querySelectorAll(".chip").forEach(function (el) {
+        el.setAttribute("draggable", "false");
+        el.style.cursor = "default";
+      });
+      showGradedResult(cp, isCorrect);
+    });
+  }
+
+  /* ---------- Dispatcher ---------- */
+
+  function renderQuiz(cp) {
+    activeCheckpoint = cp;
+    cp.attempts += 1;
+    cp.shownAt = Date.now();
+    if (cp.type === "reveal") { renderReveal(cp); }
+    else if (cp.type === "confidence") { renderConfidence(cp); }
+    else if (cp.type === "sequence") { renderSequence(cp); }
+    else if (cp.type === "dnd") { renderDnd(cp); }
+    else { renderMc(cp); }
+  }
+
+  /* ---------- Completion ---------- */
+
+  function showCompletion() {
+    var scorable = checkpoints.filter(function (c) { return c.scorable; });
+    var correctCount = scorable.filter(function (c) { return c.earnedCredit; }).length;
+    var total = scorable.length;
+    var pct = Math.round((correctCount / total) * 100);
+
+    if (window.RemoteLog) {
+      window.RemoteLog.send("complete", {
+        score: correctCount,
+        max: total,
+        status: pct >= 70 ? "passed" : "completed",
+        sessionSeconds: startTime !== null ? Math.round((Date.now() - startTime) / 1000) : 0
+      });
+    }
+
+    if (window.ScormWrapper) {
+      window.ScormWrapper.setScore(correctCount, total, 0);
+      if (startTime !== null) {
+        window.ScormWrapper.setSessionTime((Date.now() - startTime) / 1000);
+      }
+      window.ScormWrapper.setStatus(pct >= 70 ? "passed" : "completed");
+    }
+
+    var doneCheckpoints = checkpoints.filter(function (c) { return c.locked; }).length;
+
+    var html = '';
+    html += '<p class="eyebrow" style="color:#C9DDF0;">Presentation complete</p>';
+    html += '<p class="score">' + correctCount + ' / ' + total + '</p>';
+    html += '<h3 style="color:#FFFFFF; margin-top:0;">scored activities answered correctly</h3>';
+    html += '<p style="color:#D6E2EE; font-size:0.95rem; line-height:1.55;">You completed ' + doneCheckpoints + ' of ' + checkpoints.length + ' checkpoints. Use the button below if you would like to go through the presentation again.</p>';
+    html += '<div class="btn-row" style="margin-top:18px;">';
+    html += '<button class="btn btn-primary" id="restartBtn">Restart the presentation</button>';
+    html += '</div>';
+
+    doneCard.style.background = "linear-gradient(180deg, #16304A, #101F33)";
+    doneCard.innerHTML = html;
+    doneOverlay.style.display = "flex";
+
+    document.getElementById("restartBtn").addEventListener("click", function () {
+      location.reload();
+    });
+  }
+
+  /* ---------- Custom controls ---------- */
+
+  var playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 21,12 7,20"/></svg>';
+  var pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+  var speeds = [1, 1.25, 1.5, 0.75];
+  var speedIndex = 0;
+
+  function fmtTime(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  }
+
+  function updateBar() {
+    var d = duration || video.duration || 252.7;
+    cbPlayed.style.width = Math.min(100, (video.currentTime / d) * 100) + "%";
+    cbWatched.style.width = Math.min(100, (maxWatched / d) * 100) + "%";
+    cbTime.textContent = fmtTime(video.currentTime) + " / " + fmtTime(d);
+  }
+
+  function seekWithinWatched(clientX, trackEl) {
+    var rect = trackEl.getBoundingClientRect();
+    var d = duration || video.duration || 252.7;
+    var pct = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    // Seeking forward is capped at the furthest point already watched, so
+    // the presentation cannot be fast-forwarded. Rewinding is always fine.
+    video.currentTime = Math.min(pct * d, maxWatched);
+  }
+
+  playBtn.addEventListener("click", function () {
+    if (cover.style.display !== "none") return;
+    if (video.paused) { video.play(); } else { video.pause(); }
+  });
+
+  video.addEventListener("click", function () {
+    if (cover.style.display !== "none") return;
+    if (video.paused) { video.play(); } else { video.pause(); }
+  });
+
+  video.addEventListener("play", function () {
+    playBtn.innerHTML = pauseIcon;
+    playBtn.setAttribute("aria-label", "Pause");
+  });
+
+  video.addEventListener("pause", function () {
+    playBtn.innerHTML = playIcon;
+    playBtn.setAttribute("aria-label", "Play");
+  });
+
+  backBtn.addEventListener("click", function () {
+    video.currentTime = Math.max(0, video.currentTime - 10);
+  });
+
+  cbTrack.addEventListener("click", function (e) {
+    seekWithinWatched(e.clientX, cbTrack);
+  });
+
+  rulerTrack.addEventListener("click", function (e) {
+    if (e.target.classList && e.target.classList.contains("ruler-tick")) return;
+    seekWithinWatched(e.clientX, rulerTrack);
+  });
+  rulerTrack.style.cursor = "pointer";
+
+  var captionTrack = video.textTracks && video.textTracks.length ? video.textTracks[0] : null;
+  if (captionTrack) {
+    captionTrack.mode = "hidden";
+    ccBtn.addEventListener("click", function () {
+      var on = captionTrack.mode !== "showing";
+      captionTrack.mode = on ? "showing" : "hidden";
+      ccBtn.classList.toggle("active", on);
+      ccBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  } else {
+    ccBtn.style.display = "none";
+  }
+
+  speedBtn.addEventListener("click", function () {
+    speedIndex = (speedIndex + 1) % speeds.length;
+    video.playbackRate = speeds[speedIndex];
+    speedBtn.innerHTML = String(speeds[speedIndex]).replace(".", ".") + "&times;";
+    speedBtn.classList.toggle("active", speeds[speedIndex] !== 1);
+  });
+
+  // Devices that allow element full screen get the real thing; the rest,
+  // iPhones in particular, get a maximize that fills the browser viewport.
+  // Either way the checkpoint activities and the no-skipping rule stay.
+  var realFs = !!(stage.requestFullscreen || stage.webkitRequestFullscreen);
+
+  function fsOn() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement) ||
+      stage.classList.contains("stage-max");
+  }
+
+  function fsChanged() {
+    var on = fsOn();
+    fsBtn.classList.toggle("active", on);
+    fsBtn.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+    fsBtn.setAttribute("title", on ? "Exit full screen" : "Watch in full screen");
+    var label = document.getElementById("fsLabel");
+    if (label) { label.textContent = on ? "Exit" : "Full screen"; }
+  }
+
+  function setMax(on) {
+    stage.classList.toggle("stage-max", on);
+    document.body.classList.toggle("no-scroll", on);
+    fsChanged();
+  }
+
+  fsBtn.addEventListener("click", function () {
+    if (realFs) {
+      var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl) {
+        if (document.exitFullscreen) { document.exitFullscreen(); }
+        else if (document.webkitExitFullscreen) { document.webkitExitFullscreen(); }
+      } else {
+        if (stage.requestFullscreen) { stage.requestFullscreen(); }
+        else if (stage.webkitRequestFullscreen) { stage.webkitRequestFullscreen(); }
+      }
+    } else {
+      setMax(!stage.classList.contains("stage-max"));
+    }
+  });
+
+  document.addEventListener("fullscreenchange", fsChanged);
+  document.addEventListener("webkitfullscreenchange", fsChanged);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && stage.classList.contains("stage-max")) {
+      setMax(false);
+    }
+  });
+
+  /* ---------- Video wiring ---------- */
+
+  video.addEventListener("timeupdate", function () {
+    if (!video.seeking && video.currentTime > maxWatched) {
+      maxWatched = video.currentTime;
+    }
+    updateRulerFill();
+    updateBar();
+    if (quizOverlay.style.display === "flex") return;
+    for (var i = 0; i < checkpoints.length; i++) {
+      var c = checkpoints[i];
+      if (!c.locked && video.currentTime >= c.pauseAt) {
+        video.pause();
+        renderQuiz(c);
+        break;
+      }
+    }
+  });
+
+  video.addEventListener("seeking", function () {
+    // Two limits apply: never past the furthest point watched, and never
+    // past the next unanswered checkpoint.
+    var limit = maxWatched + 0.3;
+    var upcoming = nextUnhandledCheckpoint(-1);
+    if (upcoming && upcoming.pauseAt < limit) {
+      limit = upcoming.pauseAt;
+    }
+    if (video.currentTime > limit) {
+      video.currentTime = limit;
+    }
+  });
+
+  video.addEventListener("ended", function () {
+    showCompletion();
+  });
+
+  beginBtn.addEventListener("click", function () {
+    startTime = Date.now();
+    if (window.ScormWrapper) {
+      window.ScormWrapper.initialize();
+    }
+    if (window.RemoteLog) { window.RemoteLog.send("start", {}); }
+    cover.style.display = "none";
+    video.play();
+  });
+
+  buildRuler();
+  fmtCount();
+})();
+</script>
+</body>
+</html>

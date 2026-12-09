@@ -1,0 +1,23 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; }
+body { font-family: 'Roboto', Arial, sans-serif; background: #FFFFFF; position: relative; }
+.bar { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #3487B7; }
+.content { position: absolute; left: 70px; right: 70px; top: 42px; bottom: 30px; }
+.kicker { font-family: 'Montserrat', Arial, sans-serif; color: #3487B7; font-weight: 700; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; }
+h1 { font-family: 'Montserrat', Arial, sans-serif; color: #172940; font-weight: 800; font-size: 50px; margin-top: 12px; letter-spacing: -0.5px; }
+ul { list-style: none; margin-top: 50px; }
+li { position: relative; padding-left: 36px; color: #303234; font-size: 29px; line-height: 1.42; margin-bottom: 28px; }
+li::before { content: ''; position: absolute; left: 6px; top: 15px; width: 11px; height: 11px; border-radius: 50%; background: #3487B7; }
+li b { color: #003D7A; font-weight: 700; }
+ol { margin-top: 50px; margin-left: 10px; }
+ol li { padding-left: 16px; }
+ol li::before { display: none; }
+ol li::marker { color: #3487B7; font-weight: 700; }
+.footer { position: absolute; left: 70px; bottom: 26px; color: #505053; font-size: 19px; }
+/* title slide */
+body.title { background: linear-gradient(135deg, #172940 0%, #003D7A 100%); }
+body.title .bar { display: none; }
+body.title h1 { color: #FFFFFF; font-size: 70px; font-weight: 800; position: absolute; left: 90px; top: 300px; margin: 0; }
+.logo { position: absolute; top: 40px; right: 70px; height: 64px; }
+/* references */
+.refs li { font-size: 24px; line-height: 1.45; margin-bottom: 26px; }
