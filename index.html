@@ -107,13 +107,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background:
-      linear-gradient(180deg, rgba(16,32,28,0.65), rgba(16,32,28,0.85)),
-      url('media/poster.jpg');
-    background-size: cover;
-    background-position: center;
+    background: linear-gradient(135deg, #172940 0%, #003D7A 100%);
     padding: 24px;
     text-align: center;
+  }
+
+  .cover-logo {
+    position: absolute;
+    top: 5%;
+    right: 4%;
+    height: 9%;
+    min-height: 34px;
   }
 
   .cover-card {
@@ -130,10 +134,10 @@
 
   .cover-card h2 {
     font-family: var(--serif);
-    font-weight: 600;
-    font-size: 1.75rem;
+    font-weight: 700;
+    font-size: 2.1rem;
     color: #FFFFFF;
-    margin: 0 0 10px;
+    margin: 0 0 22px;
     line-height: 1.2;
   }
 
@@ -653,9 +657,7 @@
   <header class="masthead">
     <div>
       <h1>Acute Ocular Emergencies</h1>
-      <p>Narrated slides with embedded checkpoint activities</p>
     </div>
-    <span class="badge" id="progressBadge">0 of 3 checkpoints</span>
   </header>
 
   <div class="stage" id="stage">
@@ -686,11 +688,10 @@
     </div>
 
     <div class="cover" id="cover">
+      <img class="cover-logo" src="media/atsu-logo-white.png" alt="A.T. Still University School of Osteopathic Medicine in Arizona" />
       <div class="cover-card">
-        <p class="eyebrow">Ophthalmology</p>
         <h2>Acute Ocular Emergencies</h2>
-        <p>A narrated review of acute angle-closure glaucoma: how it presents, the exam findings that identify it, and the emergency three-step medical sequence, based on the Senior Didactic course slides. The presentation pauses three times with activities so you can check your understanding before continuing.</p>
-        <button class="btn btn-primary" id="beginBtn">Begin the presentation</button>
+        <button class="btn btn-primary" id="beginBtn">Begin Presentation Capsule</button>
       </div>
     </div>
 
@@ -819,7 +820,7 @@
 
   function fmtCount() {
     var done = checkpoints.filter(function (c) { return c.locked; }).length;
-    progressBadge.textContent = done + " of " + checkpoints.length + " checkpoints";
+    if (progressBadge) { progressBadge.textContent = done + " of " + checkpoints.length + " checkpoints"; }
   }
 
   function placeTicks() {
@@ -1556,7 +1557,8 @@
   // Devices that allow element full screen get the real thing; the rest,
   // iPhones in particular, get a maximize that fills the browser viewport.
   // Either way the checkpoint activities and the no-skipping rule stay.
-  var realFs = !!(stage.requestFullscreen || stage.webkitRequestFullscreen);
+  var realFs = !!(stage.requestFullscreen || stage.webkitRequestFullscreen) &&
+    document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false;
 
   function fsOn() {
     return !!(document.fullscreenElement || document.webkitFullscreenElement) ||
@@ -1585,8 +1587,12 @@
         if (document.exitFullscreen) { document.exitFullscreen(); }
         else if (document.webkitExitFullscreen) { document.webkitExitFullscreen(); }
       } else {
-        if (stage.requestFullscreen) { stage.requestFullscreen(); }
-        else if (stage.webkitRequestFullscreen) { stage.webkitRequestFullscreen(); }
+        var req = null;
+        try {
+          if (stage.requestFullscreen) { req = stage.requestFullscreen(); }
+          else if (stage.webkitRequestFullscreen) { req = stage.webkitRequestFullscreen(); }
+        } catch (err) { setMax(true); return; }
+        if (req && typeof req.catch === "function") { req.catch(function () { setMax(true); }); }
       }
     } else {
       setMax(!stage.classList.contains("stage-max"));
