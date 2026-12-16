@@ -32,3 +32,7 @@ remotelog.js  Optional per-question analytics logger (off until an endpoint is s
 ## Embedding on a Google Site
 
 Host this folder with GitHub Pages, then in the Google Site use Insert, Embed, and paste the page URL. The player fits the embed width and offers full screen.
+
+## Canvas delivery
+
+ATSU's Canvas blocks JavaScript in HTML files uploaded to course Files (confirmed December 16, 2026), so this player cannot run from the Files area. For Canvas, package it as SCORM 1.2 instead: index.html (with `<script src="scorm.js"></script>` added after remotelog.js) plus scorm/scorm.js and scorm/imsmanifest.xml at the zip root, with the media folder as is. The player's built-in ScormWrapper hook then reports score, session time, status, and per-checkpoint interactions. Import the zip with the Canvas SCORM tool and set the created assignment to Not Graded.
