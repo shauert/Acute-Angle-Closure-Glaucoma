@@ -17,7 +17,7 @@ ol li::marker { color: #3487B7; font-weight: 700; }
 /* title slide */
 body.title { background: linear-gradient(135deg, #172940 0%, #003D7A 100%); }
 body.title .bar { display: none; }
-body.title h1 { color: #FFFFFF; font-size: 70px; font-weight: 800; position: absolute; left: 90px; top: 300px; margin: 0; }
+body.title h1 { color: #FFFFFF; font-size: 64px; font-weight: 800; position: absolute; left: 60px; right: 60px; top: 50%; transform: translateY(-50%); margin: 0; text-align: center; white-space: nowrap; }
 .logo { position: absolute; top: 40px; right: 70px; height: 64px; }
 /* references */
 .refs li { font-size: 24px; line-height: 1.45; margin-bottom: 26px; }
